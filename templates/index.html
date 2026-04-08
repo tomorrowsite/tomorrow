@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block top_actions %}
+<div class="mode-switch" id="modeSwitch">
+  <button class="mode-btn" data-mode="basic">Basic</button>
+  <button class="mode-btn" data-mode="medium">Medium</button>
+  <button class="mode-btn" data-mode="premium">Premium</button>
+  <a class="bet-now-link" href="/bet">Bet now</a>
+</div>
+{% endblock %}
+
+{% block content %}
+<section class="shell">
+  <div class="filters-card">
+    <div class="search-row">
+      <div class="field field-wide">
+        <label for="searchInput">Search game or team</label>
+        <input id="searchInput" class="control" type="search" value="{{ query }}" placeholder="Manchester United, Bayern, PSG, Arsenal vs Chelsea">
+      </div>
+      <div class="field">
+        <label for="countrySelect">Country</label>
+        <select id="countrySelect" class="control select-dark">
+          <option value="All" {% if selected_country == 'All' %}selected{% endif %}>All countries</option>
+          {% for c in countries %}
+            <option value="{{ c }}" {% if c == selected_country %}selected{% endif %}>{{ c }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="leagueSelect">League</label>
+        <select id="leagueSelect" class="control select-dark">
+          <option value="">All leagues</option>
+          {% for l in leagues %}
+            <option value="{{ l.idLeague }}" {% if l.idLeague == selected_league %}selected{% endif %}>{{ l.strLeague }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="dateInput">Date</label>
+        <input id="dateInput" class="control" type="date" value="{{ date_value }}">
+      </div>
+      <div class="field action-field">
+        <label>&nbsp;</label>
+        <button id="searchBtn" class="primary-btn" type="button">Search</button>
+      </div>
+    </div>
+
+    <div class="quick-row">
+      <button class="chip quick-country" data-country="All">All</button>
+      <button class="chip quick-country" data-country="England">England</button>
+      <button class="chip quick-country" data-country="Germany">Germany</button>
+      <button class="chip quick-country" data-country="France">France</button>
+      <button class="chip quick-country" data-country="Italy">Italy</button>
+      <button class="chip quick-country" data-country="Spain">Spain</button>
+    </div>
+  </div>
+
+  <div class="results-header">
+    <div>
+      <div class="eyebrow">Upcoming fixtures</div>
+      <h2 class="title">Direct search. Clean cards. Fast access to games.</h2>
+    </div>
+    <div class="count-pill" id="resultCount">{{ counts.count if counts else 0 }} matches</div>
+  </div>
+
+  <div id="fixturesGrid" class="fixtures-grid">
+    {% for item in predictions %}
+      {% include 'partials/fixture_card.html' %}
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

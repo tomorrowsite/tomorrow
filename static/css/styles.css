@@ -1,0 +1,155 @@
+:root{
+  --bg: #f4f7fb;
+  --panel: #ffffff;
+  --panel-2: #fbfcff;
+  --text: #101828;
+  --muted: #667085;
+  --line: #d7deea;
+  --blue: #2563eb;
+  --orange: #f97316;
+  --red: #dc2626;
+  --shadow: 0 18px 45px rgba(16,24,40,.08);
+  --shadow-strong: 0 24px 60px rgba(16,24,40,.14);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(249,115,22,.10), transparent 28%),
+    radial-gradient(circle at top right, rgba(37,99,235,.10), transparent 28%),
+    var(--bg);
+}
+body.home-page{background-color:var(--bg)}
+body.bet-page{
+  background:
+    radial-gradient(circle at top left, rgba(37,99,235,.16), transparent 24%),
+    radial-gradient(circle at top right, rgba(220,38,38,.14), transparent 22%),
+    linear-gradient(180deg, #fff9f4, #f3f7ff 44%, #ffffff);
+  font-family: 'Space Grotesk', Inter, sans-serif;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+
+.topbar{
+  position:sticky; top:0; z-index:50;
+  background:rgba(244,247,251,.88);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(215,222,234,.8);
+}
+body.bet-page .topbar{background:rgba(255,250,245,.84)}
+.topbar-inner{
+  max-width:1400px; margin:0 auto; padding:16px 20px;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+}
+.brand{font-weight:800; letter-spacing:-.03em; font-size:1.05rem}
+.page{max-width:1400px; margin:0 auto; padding:18px 20px 40px}
+.shell,.bet-shell{display:flex; flex-direction:column; gap:18px}
+.filters-card,.fixture-card,.bet-panel,.bet-results,.bet-team-card{
+  background:var(--panel);
+  border:1px solid rgba(215,222,234,.9);
+  border-radius:22px;
+  box-shadow:var(--shadow);
+}
+.filters-card{padding:18px}
+.search-row{display:grid; grid-template-columns: 1.7fr .9fr .9fr .7fr .55fr; gap:12px; align-items:end}
+.field{display:flex; flex-direction:column; gap:7px}
+.field-wide{min-width:0}
+label{font-size:.82rem; color:var(--muted)}
+.control{
+  width:100%; height:46px; border-radius:14px; border:1px solid #121212;
+  background:#111827; color:#fff; padding:0 14px; outline:none;
+}
+.control::placeholder{color:#cbd5e1}
+.control:focus{border-color:var(--orange); box-shadow:0 0 0 4px rgba(249,115,22,.14)}
+.select-dark{appearance:none}
+.select-dark option{background:#0b0f19; color:#fff}
+.primary-btn,.ghost-btn,.bet-now-link,.back-link{display:inline-flex; align-items:center; justify-content:center; min-height:46px; border-radius:14px; padding:0 16px; font-weight:700; border:1px solid transparent; cursor:pointer; transition:.18s ease; white-space:nowrap}
+.primary-btn{background:linear-gradient(135deg, var(--blue), var(--orange)); color:#fff; box-shadow:var(--shadow)}
+.primary-btn:hover{transform:translateY(-1px); box-shadow:var(--shadow-strong)}
+.primary-btn.alt{background:linear-gradient(135deg, var(--red), var(--orange));}
+.primary-btn.wide{width:100%}
+.ghost-btn{background:#fff; color:var(--text); border-color:var(--line)}
+.ghost-btn:hover{border-color:var(--orange); color:var(--orange)}
+.mode-switch{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.mode-btn,.bet-now-link,.back-link{
+  background:#fff; color:var(--text); border:1px solid var(--line)
+}
+.mode-btn.active{background:var(--text); color:#fff; border-color:var(--text)}
+.bet-now-link{background:linear-gradient(135deg, var(--orange), var(--red)); color:#fff}
+.quick-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+.chip{
+  border:1px solid var(--line); background:#fff; color:var(--text);
+  min-height:38px; border-radius:999px; padding:0 14px; cursor:pointer; font-weight:600
+}
+.chip.active{background:var(--blue); color:#fff; border-color:var(--blue)}
+.results-header{display:flex; justify-content:space-between; gap:16px; align-items:end; flex-wrap:wrap}
+.eyebrow{font-size:.78rem; text-transform:uppercase; letter-spacing:.12em; color:var(--orange); font-weight:800}
+.eyebrow.light{color:var(--blue)}
+.title{margin:.22rem 0 0; font-size:1.9rem; line-height:1.05; letter-spacing:-.04em}
+.count-pill{background:#fff; border:1px solid var(--line); border-radius:999px; padding:10px 14px; font-weight:700; color:var(--muted)}
+.fixtures-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px}
+.fixture-card{padding:16px; display:flex; flex-direction:column; gap:12px}
+.fixture-top{display:flex; justify-content:space-between; gap:12px; align-items:start}
+.meta-line{font-size:.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:.06em}
+.match-line{font-size:1.15rem; font-weight:800; letter-spacing:-.03em; margin-top:4px}
+.match-line span{color:var(--muted); font-weight:600}
+.date-pill{border-radius:999px; padding:8px 12px; background:#eef4ff; color:var(--blue); font-size:.82rem; font-weight:700}
+.pick-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.section-tag{border-radius:999px; padding:6px 10px; background:#fff1e7; color:var(--orange); font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em}
+.section-tag.blue{background:#e8efff; color:var(--blue)}
+.section-tag.red{background:#fee2e2; color:var(--red)}
+.big-pick{font-size:1.15rem; font-weight:800}
+.temperature{font-size:.8rem; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:5px 10px}
+.confidence-row{color:var(--muted); font-size:.92rem}
+.prob-grid,.premium-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:10px}
+.prob-grid div,.premium-grid div{background:var(--panel-2); border:1px solid var(--line); border-radius:16px; padding:10px 12px; display:flex; flex-direction:column; gap:6px}
+.prob-grid span,.premium-grid span{font-size:.76rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted)}
+.prob-grid strong,.premium-grid strong{font-size:1rem}
+.angles{display:flex; flex-direction:column; gap:8px; color:#374151; font-size:.92rem}
+.card-actions{display:flex; justify-content:flex-end; gap:10px; margin-top:auto}
+.mode-section{display:none}
+body.mode-basic .mode-basic-only{display:block}
+body.mode-medium .mode-basic-only, body.mode-medium .mode-medium-only{display:block}
+body.mode-premium .mode-basic-only, body.mode-premium .mode-medium-only, body.mode-premium .mode-premium-only{display:block}
+
+/* Bet page */
+.bet-shell{gap:18px}
+.bet-hero{display:flex; justify-content:space-between; gap:18px; align-items:center; flex-wrap:wrap; padding:8px 2px}
+.bet-title{margin:.25rem 0 0; font-size:2rem; line-height:1.05; letter-spacing:-.05em}
+.bet-layout{display:grid; grid-template-columns: 360px 1fr; gap:16px; align-items:start}
+.bet-panel,.bet-results{padding:18px}
+.bet-panel{position:sticky; top:88px}
+.select-bet option{background:#101a34; color:#fff}
+.bet-switch .mode-btn{background:#fff0e6; border-color:#ffd8b8}
+.bet-switch .mode-btn.active{background:linear-gradient(135deg, var(--blue), var(--red)); color:#fff; border-color:transparent}
+.bet-results{background:linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,252,248,.96));}
+.bet-summary{display:flex; justify-content:space-between; gap:16px; align-items:end; margin-bottom:14px; flex-wrap:wrap}
+.mini-note{color:var(--muted); font-size:.92rem}
+.bet-grid{grid-template-columns:repeat(auto-fit, minmax(220px, 1fr))}
+.bet-team-card{padding:16px; display:flex; flex-direction:column; gap:8px}
+.team-name{font-weight:800; font-size:1rem}
+.team-meta{font-size:.88rem; color:var(--muted)}
+.bet-redirect{display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; margin-top:14px; padding-top:14px; border-top:1px solid var(--line)}
+.redirect-copy{font-weight:700}
+.back-link{background:#fff; border-color:var(--line)}
+
+.mode-medium-only,.mode-premium-only{display:none}
+
+@media (max-width: 1120px){
+  .search-row{grid-template-columns:1fr 1fr}
+  .field-wide{grid-column:1 / -1}
+  .action-field{grid-column:1 / -1}
+  .bet-layout{grid-template-columns:1fr}
+  .bet-panel{position:static}
+}
+@media (max-width: 680px){
+  .page{padding:14px 12px 32px}
+  .topbar-inner{padding:12px 12px}
+  .title,.bet-title{font-size:1.5rem}
+  .fixture-top{flex-direction:column}
+  .date-pill{align-self:flex-start}
+  .prob-grid,.premium-grid{grid-template-columns:1fr}
+}

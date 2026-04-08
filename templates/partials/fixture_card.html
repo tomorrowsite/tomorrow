@@ -1,0 +1,53 @@
+<article class="fixture-card" data-fixture-id="{{ item.id }}">
+  <div class="fixture-top">
+    <div>
+      <div class="meta-line">{{ item.fixture.country or 'Soccer' }} · {{ item.fixture.league or 'Fixture' }}</div>
+      <div class="match-line">{{ item.fixture.home }} <span>vs</span> {{ item.fixture.away }}</div>
+    </div>
+    <div class="date-pill">{{ item.fixture.date or 'Upcoming' }}</div>
+  </div>
+
+  <div class="mode-section mode-basic-only">
+    <div class="pick-row">
+      <span class="section-tag">Basic</span>
+      <span class="big-pick">{{ item.basic.pick }}</span>
+    </div>
+    <div class="confidence-row">Confidence <strong>{{ item.basic.confidence }}%</strong></div>
+  </div>
+
+  <div class="mode-section mode-medium-only">
+    <div class="pick-row">
+      <span class="section-tag blue">Medium</span>
+      <span class="big-pick">{{ item.medium.prediction }}</span>
+      <span class="temperature">{{ item.medium.temperature }}</span>
+    </div>
+    <div class="prob-grid">
+      <div><span>Home</span><strong>{{ item.medium.probabilities.home_win }}%</strong></div>
+      <div><span>Draw</span><strong>{{ item.medium.probabilities.draw }}%</strong></div>
+      <div><span>Away</span><strong>{{ item.medium.probabilities.away_win }}%</strong></div>
+    </div>
+    <div class="confidence-row">{{ item.medium.form_line }}</div>
+  </div>
+
+  <div class="mode-section mode-premium-only">
+    <div class="pick-row">
+      <span class="section-tag red">Premium</span>
+      <span class="big-pick">{{ item.premium.correct_score }}</span>
+      <span class="temperature">{{ item.premium.double_chance }}</span>
+    </div>
+    <div class="premium-grid">
+      <div><span>BTTS</span><strong>{{ item.premium.btts }}%</strong></div>
+      <div><span>Over 2.5</span><strong>{{ item.premium.over_2_5 }}%</strong></div>
+      <div><span>xG</span><strong>{{ item.premium.expected_goals }}</strong></div>
+    </div>
+    <div class="angles">
+      {% for angle in item.premium.angles %}
+        <div>{{ angle }}</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="card-actions">
+    <button class="ghost-btn copy-bet" data-bet-url="{{ item.bet_url }}">Bet now</button>
+  </div>
+</article>

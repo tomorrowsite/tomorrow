@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="bet-shell">
+  <div class="bet-hero">
+    <div>
+      <div class="eyebrow light">Bet page</div>
+      <h1 class="bet-title">Pick a game, choose a level, place the slip.</h1>
+    </div>
+    <a class="back-link" href="/">Back to predictions</a>
+  </div>
+
+  <div class="bet-layout">
+    <div class="bet-panel">
+      <div class="field">
+        <label for="betSearch">Search team or game</label>
+        <input id="betSearch" class="control bet-control" type="search" placeholder="Search teams, fixtures, leagues">
+      </div>
+      <div class="field">
+        <label for="betCountry">Country</label>
+        <select id="betCountry" class="control select-bet">
+          <option value="All">All countries</option>
+          {% for c in countries %}
+            <option value="{{ c }}" {% if c == selected_country %}selected{% endif %}>{{ c }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="betLeague">League</label>
+        <select id="betLeague" class="control select-bet">
+          {% for l in leagues %}
+            <option value="{{ l.idLeague }}" {% if l.idLeague == selected_league %}selected{% endif %}>{{ l.strLeague }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="betDate">Date</label>
+        <input id="betDate" class="control bet-control" type="date">
+      </div>
+      <div class="field">
+        <label for="betMode">Level</label>
+        <div class="mode-switch bet-switch">
+          <button class="mode-btn" data-mode="basic">Basic</button>
+          <button class="mode-btn" data-mode="medium">Medium</button>
+          <button class="mode-btn" data-mode="premium">Premium</button>
+        </div>
+      </div>
+      <button id="betSearchBtn" class="primary-btn wide" type="button">Find games</button>
+    </div>
+
+    <div class="bet-results">
+      <div class="bet-summary">
+        <div>
+          <div class="eyebrow light">Suggestions</div>
+          <h2 class="section-title light">Search results and prediction levels</h2>
+        </div>
+        <div class="mini-note">Choose a fixture to see the level you want.</div>
+      </div>
+      <div id="betFixtures" class="fixtures-grid bet-grid">
+        {% for t in teams[:8] %}
+          <article class="bet-team-card">
+            <div class="team-name">{{ t.name }}</div>
+            <div class="team-meta">{{ t.country or 'Team' }}{% if t.league %} · {{ t.league }}{% endif %}</div>
+            <button class="ghost-btn bet-team-btn" data-team="{{ t.name }}">Use team</button>
+          </article>
+        {% endfor %}
+      </div>
+      <div class="bet-redirect">
+        <div class="redirect-copy">External betting handoff</div>
+        <a class="primary-btn alt" id="openBetUrl" href="{{ default_bet_url }}" target="_blank" rel="noopener">Open betting page</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  window.__BET_MODE__ = 'premium';
+</script>
+{% endblock %}
